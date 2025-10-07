@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "jsx": "react", // 👈 required for React 17+ JSX transform
+    "module": "ESNext",
+    "moduleResolution": "Node",
+    "target": "ESNext",
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  }
+}

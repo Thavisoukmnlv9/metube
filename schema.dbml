@@ -1,0 +1,176 @@
+Enum "visibility" {
+  "PRIVATE"
+  "PUBLIC"
+}
+
+Enum "type" {
+  "owner"
+  "editor"
+  "viewer"
+}
+
+Enum "gender" {
+  "Male"
+  "Female"
+  "Other"
+}
+
+Enum "profile_type" {
+  "makeByAdmin"
+  "makeByUser"
+}
+
+Table "account" {
+  "id" text [pk, not null]
+  "accountId" text [not null]
+  "providerId" text [not null]
+  "userId" text [not null]
+  "accessToken" text
+  "refreshToken" text
+  "idToken" text
+  "accessTokenExpiresAt" timestamp
+  "refreshTokenExpiresAt" timestamp
+  "scope" text
+  "password" text
+  "createdAt" timestamp [not null]
+  "updatedAt" timestamp [not null]
+}
+
+Table "session" {
+  "id" text [pk, not null]
+  "expiresAt" timestamp [not null]
+  "token" text [not null]
+  "createdAt" timestamp [not null]
+  "updatedAt" timestamp [not null]
+  "ipAddress" text
+  "userAgent" text
+  "userId" text [not null]
+  "impersonatedBy" text
+
+  Indexes {
+    token [unique, name: "session_token_key"]
+  }
+}
+
+Table "verification" {
+  "id" text [pk, not null]
+  "identifier" text [not null]
+  "value" text [not null]
+  "expiresAt" timestamp [not null]
+  "createdAt" timestamp
+  "updatedAt" timestamp
+}
+
+Table "categories" {
+  "id" uuid [pk, not null, default: `gen_random_uuid()`]
+  "name" varchar(50) [not null]
+  "image" varchar(200)
+  "visibility" visibility [not null, default: 'PUBLIC']
+  "description" text
+  "created_at" timestamp [default: `now()`]
+  "updated_at" timestamp [default: `now()`]
+  "deleted_at" timestamp
+
+  Indexes {
+    name [unique, name: "categories_name_unique"]
+  }
+}
+
+Table "channel_profiles" {
+  "id" uuid [pk, not null, default: `gen_random_uuid()`]
+  "profile_id" uuid [not null]
+  "channel_id" uuid [not null]
+  "type" type [default: 'owner']
+  "isClient" boolean [default: true]
+  "created_at" timestamp [default: `now()`]
+  "updated_at" timestamp [default: `now()`]
+}
+
+Table "channels" {
+  "id" uuid [pk, not null, default: `gen_random_uuid()`]
+  "image" varchar(200)
+  "channel_name" varchar(255) [not null]
+  "description" varchar(1000) [default: '']
+  "email_contact_info" varchar(255) [not null]
+  "channel_code" uuid [default: `gen_random_uuid()`]
+  "created_at" timestamp [default: `now()`]
+  "updated_at" timestamp [default: `now()`]
+
+  Indexes {
+    channel_code [unique, name: "channels_channel_code_unique"]
+  }
+}
+
+Table "hashtags" {
+  "id" uuid [pk, not null, default: `gen_random_uuid()`]
+  "name" varchar(1000) [not null]
+  "visibility" visibility [not null, default: 'PUBLIC']
+  "created_at" timestamp [default: `now()`]
+  "updated_at" timestamp [default: `now()`]
+  "deleted_at" timestamp
+
+  Indexes {
+    name [unique, name: "hashtags_name_unique"]
+  }
+}
+
+Table "profiles" {
+  "id" uuid [pk, not null, default: `gen_random_uuid()`]
+  "first_name" varchar(60) [not null]
+  "last_name" varchar(60) [not null]
+  "gender" gender [not null, default: 'Other']
+  "dob" date [not null]
+  "country" varchar(30)
+  "user_id" text [not null]
+  "type" profile_type [not null, default: 'makeByUser']
+  "profile_image" varchar [not null]
+  "created_at" timestamp [default: `now()`]
+  "updated_at" timestamp [default: `now()`]
+  "deleted_at" timestamp
+
+  Indexes {
+    type [type: btree, name: "profiles_type_idx"]
+    user_id [type: btree, name: "profiles_user_id_idx"]
+  }
+}
+
+Table "roles" {
+  "id" uuid [pk, not null, default: `gen_random_uuid()`]
+  "name" varchar(25) [not null]
+  "permission" "varchar(25)[]" [not null]
+  "is_default" boolean [not null, default: false]
+  "is_active" boolean [not null, default: true]
+  "created_at" timestamp [default: `now()`]
+  "updated_at" timestamp [default: `now()`]
+  "deleted_at" timestamp
+}
+
+Table "user" {
+  "id" text [pk, not null]
+  "name" text [not null]
+  "email" text [not null]
+  "emailVerified" boolean [not null]
+  "image" text
+  "createdAt" timestamp [not null]
+  "updatedAt" timestamp [not null]
+  "role" text
+  "banned" boolean
+  "banReason" text
+  "banExpires" timestamp
+  "username" text
+  "displayUsername" text
+  "phoneNumber" text
+  "phoneNumberVerified" boolean
+
+  Indexes {
+    email [unique, name: "user_email_key"]
+    username [unique, name: "user_username_key"]
+    phoneNumber [unique, name: "user_phoneNumber_key"]
+  }
+}
+
+Ref "account_userId_fkey":"user"."id" < "account"."userId" [update: no action, delete: no action]
+
+Ref "session_userId_fkey":"user"."id" < "session"."userId" [update: no action, delete: no action]
+
+Ref "profiles_user_id_fk":"user"."id" < "profiles"."user_id" [update: no action, delete: no action]

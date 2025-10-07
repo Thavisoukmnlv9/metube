@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "target": "es2017",
+    "module": "Preserve",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "lib": ["ES2022"],
+    "paths": {
+      "@metube/logger": ["../../packages/logger/src/index.ts"],
+      "@metube/dto": ["../../packages/dto/src/index.ts"],
+      "@metube/utils": ["../../packages/utils/src/index.ts"],
+      "@metube/db": ["./src/lib/drizzleDb.ts"],
+      "@type": ["./src/type.ts"],
+      "@common": ["./src/common/index.ts"],
+      "@config": ["./src/config/index.ts"],
+    }
+  }
+}

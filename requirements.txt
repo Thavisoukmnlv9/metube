@@ -1,0 +1,7 @@
+langid==1.1.6
+Morfessor==2.0.6
+numpy==2.2.6
+polyglot==16.7.4
+pycld2==0.42
+pyicu==2.15.2
+six==1.17.0

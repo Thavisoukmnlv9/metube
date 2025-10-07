@@ -1,0 +1,19 @@
+{
+  "name": "@metube/api",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "bun --watch src/main.ts",
+    "db:pull": "bunx drizzle-kit pull",
+    "db:generate": "bunx drizzle-kit generate",
+    "db:push": "bunx drizzle-kit push",
+    "db:studio": "bunx drizzle-kit studio",
+    "db:seed": "bunx drizzle-kit reset",
+    "lint": "eslint . --ext .ts",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "@metube/logger": "workspace:*",
+    "@metube/dto": "workspace:*",
+    "@metube/utils": "workspace:*"
+  }
+}

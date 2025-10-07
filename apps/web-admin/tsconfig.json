@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "jsx": "react-jsx",
+    "allowJs": true,
+    "skipLibCheck": true,
+    "lib": ["ES2022", "DOM"],
+    "moduleResolution": "bundler",
+    "target": "ES2017",
+    "module": "ESNext",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@metube/ui": ["../../packages/ui/src/index.ts"],
+      "@metube/dto": ["../../packages/dto/src/index.ts"],
+      "@metube/interface": ["../../packages/interface/src/index.ts"],
+      "@metube/utils": ["../../packages/utils/src/index.ts"],
+      "@metube/api": ["./../api/src/routes.ts"],
+      "@metube/lib": ["./src/libs/*.ts"]
+    }
+  },
+  "include": [
+    "src",
+    "../../packages/ui/src/components/ui/Infinite-combobox.tsx",
+  ]
+}
